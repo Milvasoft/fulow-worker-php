@@ -1,10 +1,10 @@
 {
-    "name": "milvasoft/milvaion-worker",
-    "description": "PHP worker SDK for the Milvaion job scheduler",
+    "name": "milvasoft/fulow-worker",
+    "description": "PHP worker SDK for the Fulow job scheduler",
     "type": "library",
-    "license": "FSL-1.1-ALv2",
-    "keywords": ["milvaion", "job-scheduler", "worker", "rabbitmq", "kafka", "cron"],
-    "homepage": "https://github.com/Milvasoft/milvaion",
+    "license": "Apache-2.0",
+    "keywords": ["fulow", "job-scheduler", "worker", "rabbitmq", "kafka", "cron"],
+    "homepage": "https://github.com/Milvasoft/fulow",
     "require": {
         "php": ">=8.2",
         "ext-json": "*",
@@ -20,12 +20,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Milvasoft\\Milvaion\\Worker\\": "src/"
+            "Milvasoft\\Fulow\\Worker\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Milvasoft\\Milvaion\\Worker\\Tests\\": "tests/"
+            "Milvasoft\\Fulow\\Worker\\Tests\\": "tests/"
         }
     },
     "config": {

@@ -5,7 +5,7 @@
          colors="true"
          cacheDirectory=".phpunit.cache">
     <testsuites>
-        <testsuite name="Milvaion Worker">
+        <testsuite name="Fulow Worker">
             <directory>tests</directory>
         </testsuite>
     </testsuites>

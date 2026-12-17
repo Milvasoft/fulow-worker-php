@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Tests;
+namespace Milvasoft\Fulow\Worker\Tests;
 
-use Milvasoft\Milvaion\Worker\Kafka\Admin;
-use Milvasoft\Milvaion\Worker\Kafka\Headers;
-use Milvasoft\Milvaion\Worker\Kafka\KafkaPublisher;
-use Milvasoft\Milvaion\Worker\Kafka\OffsetTracker;
-use Milvasoft\Milvaion\Worker\Kafka\Scram;
-use Milvasoft\Milvaion\Worker\Kafka\Topics;
-use Milvasoft\Milvaion\Worker\KafkaOptions;
-use Milvasoft\Milvaion\Worker\Protocol;
-use Milvasoft\Milvaion\Worker\Worker;
-use Milvasoft\Milvaion\Worker\WorkerOptions;
+use Milvasoft\Fulow\Worker\Kafka\Admin;
+use Milvasoft\Fulow\Worker\Kafka\Headers;
+use Milvasoft\Fulow\Worker\Kafka\KafkaPublisher;
+use Milvasoft\Fulow\Worker\Kafka\OffsetTracker;
+use Milvasoft\Fulow\Worker\Kafka\Scram;
+use Milvasoft\Fulow\Worker\Kafka\Topics;
+use Milvasoft\Fulow\Worker\KafkaOptions;
+use Milvasoft\Fulow\Worker\Protocol;
+use Milvasoft\Fulow\Worker\Worker;
+use Milvasoft\Fulow\Worker\WorkerOptions;
 use PHPUnit\Framework\TestCase;
 
 /** Kafka transport logic that needs neither ext-rdkafka nor a broker. */
@@ -25,14 +25,14 @@ final class KafkaTest extends TestCase
     {
         $topics = new Topics('prod.', 'Report Worker/01');
 
-        $this->assertSame('prod.milvaion.jobs.report_worker_01', $topics->jobs);
-        $this->assertSame('prod.milvaion.jobs.report_worker_01.retry', $topics->retry);
-        $this->assertSame('prod.milvaion.status', $topics->status);
-        $this->assertSame('prod.milvaion.logs', $topics->logs);
-        $this->assertSame('prod.milvaion.heartbeats', $topics->heartbeats);
-        $this->assertSame('prod.milvaion.registrations', $topics->registrations);
-        $this->assertSame('prod.milvaion.dlq', $topics->dlq);
-        $this->assertSame('prod.milvaion.worker.report_worker_01', $topics->group);
+        $this->assertSame('prod.fulow.jobs.report_worker_01', $topics->jobs);
+        $this->assertSame('prod.fulow.jobs.report_worker_01.retry', $topics->retry);
+        $this->assertSame('prod.fulow.status', $topics->status);
+        $this->assertSame('prod.fulow.logs', $topics->logs);
+        $this->assertSame('prod.fulow.heartbeats', $topics->heartbeats);
+        $this->assertSame('prod.fulow.registrations', $topics->registrations);
+        $this->assertSame('prod.fulow.dlq', $topics->dlq);
+        $this->assertSame('prod.fulow.worker.report_worker_01', $topics->group);
         $this->assertCount(7, $topics->all());
     }
 
@@ -42,7 +42,7 @@ final class KafkaTest extends TestCase
         $this->assertSame('a_b_c', Topics::workerSegment('a b:c'));
         // One "_" per character, not per byte.
         $this->assertSame('caf_', Topics::workerSegment('café'));
-        $this->assertSame('milvaion.jobs.w', (new Topics('', 'W'))->jobs);
+        $this->assertSame('fulow.jobs.w', (new Topics('', 'W'))->jobs);
     }
 
     public function testOptionDefaults(): void
@@ -123,20 +123,20 @@ final class KafkaTest extends TestCase
     public function testOptionsFromEnv(): void
     {
         $o = KafkaOptions::fromEnv([
-            'MILVAION_KAFKA_BOOTSTRAP_SERVERS' => 'k1:9092,k2:9092',
+            'FULOW_KAFKA_BOOTSTRAP_SERVERS' => 'k1:9092,k2:9092',
             'KAFKA_BOOTSTRAP_SERVERS' => 'ignored:9092',
-            'MILVAION_KAFKA_TLS' => 'TRUE',
-            'MILVAION_KAFKA_TLS_CA_FILE' => '/ca.pem',
-            'MILVAION_KAFKA_TLS_CERT_FILE' => '/c.pem',
-            'MILVAION_KAFKA_TLS_KEY_FILE' => '/k.pem',
-            'MILVAION_KAFKA_SASL_MECHANISM' => 'scram-sha-256',
-            'MILVAION_KAFKA_SASL_USERNAME' => 'user',
-            'MILVAION_KAFKA_SASL_PASSWORD' => 'secret',
-            'MILVAION_KAFKA_TOPIC_PREFIX' => 'prod.',
-            'MILVAION_KAFKA_AUTO_CREATE_TOPICS' => 'false',
-            'MILVAION_KAFKA_PARTITIONS' => '6',
-            'MILVAION_KAFKA_REPLICATION_FACTOR' => '3',
-            'MILVAION_KAFKA_MAX_IN_FLIGHT_PER_PARTITION' => '2',
+            'FULOW_KAFKA_TLS' => 'TRUE',
+            'FULOW_KAFKA_TLS_CA_FILE' => '/ca.pem',
+            'FULOW_KAFKA_TLS_CERT_FILE' => '/c.pem',
+            'FULOW_KAFKA_TLS_KEY_FILE' => '/k.pem',
+            'FULOW_KAFKA_SASL_MECHANISM' => 'scram-sha-256',
+            'FULOW_KAFKA_SASL_USERNAME' => 'user',
+            'FULOW_KAFKA_SASL_PASSWORD' => 'secret',
+            'FULOW_KAFKA_TOPIC_PREFIX' => 'prod.',
+            'FULOW_KAFKA_AUTO_CREATE_TOPICS' => 'false',
+            'FULOW_KAFKA_PARTITIONS' => '6',
+            'FULOW_KAFKA_REPLICATION_FACTOR' => '3',
+            'FULOW_KAFKA_MAX_IN_FLIGHT_PER_PARTITION' => '2',
         ]);
 
         $this->assertSame(['k1:9092', 'k2:9092'], $o->brokers);
@@ -150,7 +150,7 @@ final class KafkaTest extends TestCase
 
     public function testOptionsFromEnvFallbacksAndOverrides(): void
     {
-        $o = KafkaOptions::fromEnv(['KAFKA_BOOTSTRAP_SERVERS' => 'fallback:9092', 'MILVAION_KAFKA_NUM_PARTITIONS' => '4', 'MILVAION_KAFKA_TOPIC_PREFIX' => 'env.'], topicPrefix: 'code.');
+        $o = KafkaOptions::fromEnv(['KAFKA_BOOTSTRAP_SERVERS' => 'fallback:9092', 'FULOW_KAFKA_NUM_PARTITIONS' => '4', 'FULOW_KAFKA_TOPIC_PREFIX' => 'env.'], topicPrefix: 'code.');
 
         $this->assertSame(['fallback:9092'], $o->brokers);
         $this->assertSame(4, $o->numPartitions);
@@ -158,8 +158,8 @@ final class KafkaTest extends TestCase
         $this->assertTrue($o->autoCreateTopics);
         $this->assertNull($o->maxInFlightPerPartition);
 
-        $this->expectExceptionMessage('MILVAION_KAFKA_PARTITIONS must be an integer');
-        KafkaOptions::fromEnv(['MILVAION_KAFKA_PARTITIONS' => 'many']);
+        $this->expectExceptionMessage('FULOW_KAFKA_PARTITIONS must be an integer');
+        KafkaOptions::fromEnv(['FULOW_KAFKA_PARTITIONS' => 'many']);
     }
 
     public function testWorkerOptionsTransport(): void
@@ -168,13 +168,13 @@ final class KafkaTest extends TestCase
         $this->assertFalse((new WorkerOptions('w'))->usesKafka());
         $this->assertTrue((new WorkerOptions('w', transport: 'Kafka'))->usesKafka());
 
-        $o = WorkerOptions::fromEnv(['MILVAION_WORKER_ID' => 'w', 'MILVAION_TRANSPORT' => 'kafka', 'MILVAION_KAFKA_BOOTSTRAP_SERVERS' => 'k:9092', 'MILVAION_KAFKA_TOPIC_PREFIX' => 'p.']);
+        $o = WorkerOptions::fromEnv(['FULOW_WORKER_ID' => 'w', 'FULOW_TRANSPORT' => 'kafka', 'FULOW_KAFKA_BOOTSTRAP_SERVERS' => 'k:9092', 'FULOW_KAFKA_TOPIC_PREFIX' => 'p.']);
         $this->assertTrue($o->usesKafka());
         $this->assertSame(['k:9092'], $o->kafka->brokers);
         $this->assertSame('p.', $o->kafka->topicPrefix);
 
         // The Kafka variables are not read (nor validated) on RabbitMQ.
-        $this->assertFalse(WorkerOptions::fromEnv(['MILVAION_WORKER_ID' => 'w', 'MILVAION_KAFKA_TOPIC_PREFIX' => 'bad/'])->usesKafka());
+        $this->assertFalse(WorkerOptions::fromEnv(['FULOW_WORKER_ID' => 'w', 'FULOW_KAFKA_TOPIC_PREFIX' => 'bad/'])->usesKafka());
 
         $this->expectExceptionMessage('transport must be "rabbitmq", "kafka" or "http"');
         new WorkerOptions('w', transport: 'nats');
@@ -243,16 +243,16 @@ final class KafkaTest extends TestCase
         $publisher = new KafkaPublisher(new Topics('p.', 'W'), 'w-1234');
 
         $status = Protocol::json(['occurrenceId' => self::OCCURRENCE_ID, 'status' => 1]);
-        $this->assertSame(['p.milvaion.status', self::OCCURRENCE_ID, []], $publisher->record('', Protocol::QUEUE_STATUS_UPDATES, $status, null, null));
+        $this->assertSame(['p.fulow.status', self::OCCURRENCE_ID, []], $publisher->record('', Protocol::QUEUE_STATUS_UPDATES, $status, null, null));
 
         $logs = Protocol::json(['logs' => [['occurrenceId' => 'first'], ['occurrenceId' => 'second']]]);
-        $this->assertSame(['p.milvaion.logs', 'first', []], $publisher->record('', Protocol::QUEUE_WORKER_LOGS, $logs, null, null));
+        $this->assertSame(['p.fulow.logs', 'first', []], $publisher->record('', Protocol::QUEUE_WORKER_LOGS, $logs, null, null));
 
-        $this->assertSame(['p.milvaion.heartbeats', 'w-1234', []], $publisher->record('', Protocol::QUEUE_WORKER_HEARTBEAT, '{}', null, null));
-        $this->assertSame(['p.milvaion.registrations', 'w-1234', []], $publisher->record('', Protocol::QUEUE_WORKER_REGISTRATION, '{}', null, null));
+        $this->assertSame(['p.fulow.heartbeats', 'w-1234', []], $publisher->record('', Protocol::QUEUE_WORKER_HEARTBEAT, '{}', null, null));
+        $this->assertSame(['p.fulow.registrations', 'w-1234', []], $publisher->record('', Protocol::QUEUE_WORKER_REGISTRATION, '{}', null, null));
 
         $this->assertSame(
-            ['p.milvaion.dlq', self::OCCURRENCE_ID, ['CorrelationId' => self::OCCURRENCE_ID, 'MaxRetries' => '0', 'OccurrenceId' => self::OCCURRENCE_ID, 'x-retry-count' => '1']],
+            ['p.fulow.dlq', self::OCCURRENCE_ID, ['CorrelationId' => self::OCCURRENCE_ID, 'MaxRetries' => '0', 'OccurrenceId' => self::OCCURRENCE_ID, 'x-retry-count' => '1']],
             $publisher->record(Protocol::EXCHANGE_DEAD_LETTER, Protocol::DEAD_LETTER_ROUTING_KEY, '{}', self::OCCURRENCE_ID,
                 ['CorrelationId' => self::OCCURRENCE_ID, 'x-retry-count' => 1, 'MaxRetries' => 0]),
         );

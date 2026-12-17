@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Http;
+namespace Milvasoft\Fulow\Worker\Http;
 
-use Milvasoft\Milvaion\Worker\HttpOptions;
-use Milvasoft\Milvaion\Worker\Protocol;
-use Milvasoft\Milvaion\Worker\Worker;
+use Milvasoft\Fulow\Worker\HttpOptions;
+use Milvasoft\Fulow\Worker\Protocol;
+use Milvasoft\Fulow\Worker\Worker;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -191,7 +191,7 @@ final class GatewayClient
         $headers = [
             'X-ApiKey' => $this->options->apiKey,
             'Accept' => 'application/json',
-            'User-Agent' => 'milvaion-worker-php/' . Worker::SDK_VERSION,
+            'User-Agent' => 'fulow-worker-php/' . Worker::SDK_VERSION,
         ];
 
         if ($body !== null) {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
 /**
  * Process resource usage for heartbeats. Inside a Linux container the cgroup figures are used,

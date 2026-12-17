@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Http;
+namespace Milvasoft\Fulow\Worker\Http;
 
 /**
  * A request to the worker gateway failed. $status is the HTTP status of the answer, or 0 when no

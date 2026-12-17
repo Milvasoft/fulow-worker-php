@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
 use Psr\Log\LoggerInterface;
 
@@ -25,9 +25,9 @@ final class WorkerOptions
 
     /**
      * @param string $workerId Identifies the worker application. Use the same value on every replica.
-     * @param string $queueType Must match the API's MilvaionConfig:RabbitMQ:QueueType: "classic" or "quorum".
+     * @param string $queueType Must match the API's FulowConfig:RabbitMQ:QueueType: "classic" or "quorum".
      * @param string|null $redisUrl Redis only carries cancellation requests. null disables them.
-     * @param string $redisKeyPrefix Must match the API's MilvaionConfig:Redis:KeyPrefix.
+     * @param string $redisKeyPrefix Must match the API's FulowConfig:Redis:KeyPrefix.
      * @param float $executionTimeout Default job timeout in seconds. 0 disables it.
      * @param float $jobHeartbeatInterval Keeps long jobs from being flagged as zombies. 0 disables it.
      * @param float $shutdownTimeout How long a running job may finish after SIGTERM before it is returned to the queue.
@@ -45,7 +45,7 @@ final class WorkerOptions
         public readonly string $rabbitMqUrl = 'amqp://guest:guest@localhost:5672/',
         public readonly string $queueType = 'classic',
         public readonly ?string $redisUrl = 'redis://localhost:6379',
-        public readonly string $redisKeyPrefix = 'Milvaion:JobScheduler:',
+        public readonly string $redisKeyPrefix = 'Fulow:JobScheduler:',
         public readonly float $executionTimeout = 3600,
         public readonly float $heartbeatInterval = 30,
         public readonly float $jobHeartbeatInterval = 60,
@@ -104,11 +104,11 @@ final class WorkerOptions
     }
 
     /**
-     * Reads MILVAION_WORKER_ID, MILVAION_RABBITMQ_URL, MILVAION_RABBITMQ_QUEUE_TYPE, MILVAION_REDIS_URL
-     * ("false" disables Redis), MILVAION_REDIS_KEY_PREFIX, MILVAION_EXECUTION_TIMEOUT_SECONDS and
-     * MILVAION_HEARTBEAT_INTERVAL_SECONDS, and the transport from MILVAION_TRANSPORT and the
-     * MILVAION_KAFKA_* variables (see KafkaOptions::fromEnv()) or the worker gateway variables
-     * (see HttpOptions::fromEnv(): MILVAION_BASE_URL, MILVAION_API_KEY, ...). Named arguments win over the environment.
+     * Reads FULOW_WORKER_ID, FULOW_RABBITMQ_URL, FULOW_RABBITMQ_QUEUE_TYPE, FULOW_REDIS_URL
+     * ("false" disables Redis), FULOW_REDIS_KEY_PREFIX, FULOW_EXECUTION_TIMEOUT_SECONDS and
+     * FULOW_HEARTBEAT_INTERVAL_SECONDS, and the transport from FULOW_TRANSPORT and the
+     * FULOW_KAFKA_* variables (see KafkaOptions::fromEnv()) or the worker gateway variables
+     * (see HttpOptions::fromEnv(): FULOW_BASE_URL, FULOW_API_KEY, ...). Named arguments win over the environment.
      *
      * @param array<string, string>|null $env Defaults to getenv().
      */
@@ -119,13 +119,13 @@ final class WorkerOptions
         $args = [];
 
         $map = [
-            'MILVAION_WORKER_ID' => ['workerId', 'string'],
-            'MILVAION_RABBITMQ_URL' => ['rabbitMqUrl', 'string'],
-            'MILVAION_RABBITMQ_QUEUE_TYPE' => ['queueType', 'string'],
-            'MILVAION_REDIS_KEY_PREFIX' => ['redisKeyPrefix', 'string'],
-            'MILVAION_EXECUTION_TIMEOUT_SECONDS' => ['executionTimeout', 'float'],
-            'MILVAION_HEARTBEAT_INTERVAL_SECONDS' => ['heartbeatInterval', 'float'],
-            'MILVAION_TRANSPORT' => ['transport', 'string'],
+            'FULOW_WORKER_ID' => ['workerId', 'string'],
+            'FULOW_RABBITMQ_URL' => ['rabbitMqUrl', 'string'],
+            'FULOW_RABBITMQ_QUEUE_TYPE' => ['queueType', 'string'],
+            'FULOW_REDIS_KEY_PREFIX' => ['redisKeyPrefix', 'string'],
+            'FULOW_EXECUTION_TIMEOUT_SECONDS' => ['executionTimeout', 'float'],
+            'FULOW_HEARTBEAT_INTERVAL_SECONDS' => ['heartbeatInterval', 'float'],
+            'FULOW_TRANSPORT' => ['transport', 'string'],
         ];
 
         foreach ($map as $key => [$name, $type]) {
@@ -142,7 +142,7 @@ final class WorkerOptions
             $args[$name] = $type === 'float' ? (float) $value : $value;
         }
 
-        $redis = $get('MILVAION_REDIS_URL');
+        $redis = $get('FULOW_REDIS_URL');
 
         if (strcasecmp($redis, 'false') === 0) {
             $args['redisUrl'] = null;

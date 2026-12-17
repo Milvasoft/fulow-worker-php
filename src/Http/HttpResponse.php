@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Http;
+namespace Milvasoft\Fulow\Worker\Http;
 
 /** Status and body of an HTTP answer. @internal */
 final class HttpResponse

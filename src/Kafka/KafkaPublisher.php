@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Kafka;
+namespace Milvasoft\Fulow\Worker\Kafka;
 
-use Milvasoft\Milvaion\Worker\Protocol;
-use Milvasoft\Milvaion\Worker\Publisher;
+use Milvasoft\Fulow\Worker\Protocol;
+use Milvasoft\Fulow\Worker\Publisher;
 
 /**
  * Publishes to Kafka: maps the processor's RabbitMQ-named destinations to topics and waits until

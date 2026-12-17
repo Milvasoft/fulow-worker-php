@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Kafka;
+namespace Milvasoft\Fulow\Worker\Kafka;
 
 /**
  * Follows the records of one partition that this instance has taken, in offset order, and knows

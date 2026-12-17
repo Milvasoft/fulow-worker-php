@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Kafka;
+namespace Milvasoft\Fulow\Worker\Kafka;
 
 /**
  * Kafka record headers: UTF-8 strings, numbers as decimal strings.

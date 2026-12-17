@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Tests;
+namespace Milvasoft\Fulow\Worker\Tests;
 
-use Milvasoft\Milvaion\Worker\AbortReason;
-use Milvasoft\Milvaion\Worker\CancellationRegistry;
-use Milvasoft\Milvaion\Worker\Delivery;
-use Milvasoft\Milvaion\Worker\JobAbortedException;
-use Milvasoft\Milvaion\Worker\JobContext;
-use Milvasoft\Milvaion\Worker\JobOptions;
-use Milvasoft\Milvaion\Worker\JobStatus;
-use Milvasoft\Milvaion\Worker\LogBuffer;
-use Milvasoft\Milvaion\Worker\PermanentJobException;
-use Milvasoft\Milvaion\Worker\Processor;
-use Milvasoft\Milvaion\Worker\Protocol;
-use Milvasoft\Milvaion\Worker\Publisher;
-use Milvasoft\Milvaion\Worker\ResolvedJob;
-use Milvasoft\Milvaion\Worker\RetryAfterException;
-use Milvasoft\Milvaion\Worker\RetryRequest;
-use Milvasoft\Milvaion\Worker\WorkerOptions;
+use Milvasoft\Fulow\Worker\AbortReason;
+use Milvasoft\Fulow\Worker\CancellationRegistry;
+use Milvasoft\Fulow\Worker\Delivery;
+use Milvasoft\Fulow\Worker\JobAbortedException;
+use Milvasoft\Fulow\Worker\JobContext;
+use Milvasoft\Fulow\Worker\JobOptions;
+use Milvasoft\Fulow\Worker\JobStatus;
+use Milvasoft\Fulow\Worker\LogBuffer;
+use Milvasoft\Fulow\Worker\PermanentJobException;
+use Milvasoft\Fulow\Worker\Processor;
+use Milvasoft\Fulow\Worker\Protocol;
+use Milvasoft\Fulow\Worker\Publisher;
+use Milvasoft\Fulow\Worker\ResolvedJob;
+use Milvasoft\Fulow\Worker\RetryAfterException;
+use Milvasoft\Fulow\Worker\RetryRequest;
+use Milvasoft\Fulow\Worker\WorkerOptions;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
@@ -232,7 +232,7 @@ final class ProcessorTest extends TestCase
         $this->assertSame(self::codes(JobStatus::Running, JobStatus::Failed), $this->pub->statuses());
 
         $dlq = $this->pub->deadLettered();
-        $this->assertStringStartsWith('[PERMANENT FAILURE] Type: Milvasoft\Milvaion\Worker\PermanentJobException', $dlq[0]['body']['exception']);
+        $this->assertStringStartsWith('[PERMANENT FAILURE] Type: Milvasoft\Fulow\Worker\PermanentJobException', $dlq[0]['body']['exception']);
         $this->assertSame(0, $dlq[0]['headers']['MaxRetries']);
     }
 
@@ -262,7 +262,7 @@ final class ProcessorTest extends TestCase
 
         $final = $this->pub->lastStatus();
         $this->assertSame('2026-11-15T08:00:00.000Z', $final['retryAfter']);
-        $this->assertStringStartsWith('[RETRY AFTER 2026-11-15T08:00:00.000Z] Type: Milvasoft\Milvaion\Worker\RetryAfterException', $final['exception']);
+        $this->assertStringStartsWith('[RETRY AFTER 2026-11-15T08:00:00.000Z] Type: Milvasoft\Fulow\Worker\RetryAfterException', $final['exception']);
         $this->assertStringContainsString('YouTube quota exhausted', $final['exception']);
         $this->assertNotNull($final['startTime']);
         $this->assertNotNull($final['endTime']);
@@ -508,7 +508,7 @@ final class ProcessorTest extends TestCase
 
         $dlq = $this->pub->deadLettered();
         $this->assertCount(1, $dlq);
-        $this->assertStringStartsWith('[PERMANENT FAILURE] Type: Milvasoft\Milvaion\Worker\PermanentJobException', $dlq[0]['body']['exception']);
+        $this->assertStringStartsWith('[PERMANENT FAILURE] Type: Milvasoft\Fulow\Worker\PermanentJobException', $dlq[0]['body']['exception']);
         $this->assertStringContainsString('Inner Exception:', $dlq[0]['body']['exception']);
         $this->assertSame([], $this->sleeps);
     }
@@ -525,7 +525,7 @@ final class ProcessorTest extends TestCase
         $this->assertSame([], $this->sleeps);
         $final = $this->pub->lastStatus();
         $this->assertSame('2026-11-15T11:00:00.000Z', $final['retryAfter']);
-        $this->assertStringStartsWith('[RETRY AFTER 2026-11-15T11:00:00.000Z] Type: Milvasoft\Milvaion\Worker\RetryAfterException', $final['exception']);
+        $this->assertStringStartsWith('[RETRY AFTER 2026-11-15T11:00:00.000Z] Type: Milvasoft\Fulow\Worker\RetryAfterException', $final['exception']);
     }
 
     public function testIsolatedJobThatExitsIsAFailure(): void
@@ -557,7 +557,7 @@ final class ProcessorTest extends TestCase
 
                 $this->settled[] = $request;
             },
-            'milvaion.jobs.php-worker');
+            'fulow.jobs.php-worker');
     }
 
     public function testKafkaRetryIsHandedToTheBrokerWithoutWaiting(): void

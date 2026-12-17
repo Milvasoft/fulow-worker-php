@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Kafka;
+namespace Milvasoft\Fulow\Worker\Kafka;
 
-use Milvasoft\Milvaion\Worker\KafkaOptions;
+use Milvasoft\Fulow\Worker\KafkaOptions;
 
 /**
  * Creates topics with the Kafka protocol's CreateTopics request. php-rdkafka has no admin API, so

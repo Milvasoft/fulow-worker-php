@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
 /** A PermanentJobException raised in a job process. @internal */
 final class RemotePermanentJobException extends PermanentJobException implements RemoteFailure

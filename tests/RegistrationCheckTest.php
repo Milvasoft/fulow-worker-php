@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Tests;
+namespace Milvasoft\Fulow\Worker\Tests;
 
-use Milvasoft\Milvaion\Worker\RedisKeyChecker;
-use Milvasoft\Milvaion\Worker\RegistrationCheck;
-use Milvasoft\Milvaion\Worker\WorkerOptions;
+use Milvasoft\Fulow\Worker\RedisKeyChecker;
+use Milvasoft\Fulow\Worker\RegistrationCheck;
+use Milvasoft\Fulow\Worker\WorkerOptions;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
 /** A RabbitMQ worker registers again when the scheduler has forgotten it. */
 final class RegistrationCheckTest extends TestCase
 {
-    private const WORKER_KEY = 'Milvaion:JobScheduler:workers:php-worker';
-    private const INSTANCE_KEY = 'Milvaion:JobScheduler:workers:php-worker:instances:php-worker-abcd1234';
+    private const WORKER_KEY = 'Fulow:JobScheduler:workers:php-worker';
+    private const INSTANCE_KEY = 'Fulow:JobScheduler:workers:php-worker:instances:php-worker-abcd1234';
 
     /** @var array<string, bool> keys that exist in the fake Redis */
     private array $keys = [];

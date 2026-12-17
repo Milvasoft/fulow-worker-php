@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Kafka;
+namespace Milvasoft\Fulow\Worker\Kafka;
 
 /** Reads big-endian Kafka protocol fields. @internal */
 final class Reader

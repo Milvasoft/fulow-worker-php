@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
 /** Abort state of one execution. @internal */
 final class Abort

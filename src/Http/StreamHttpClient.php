@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Http;
+namespace Milvasoft\Fulow\Worker\Http;
 
 /**
  * HTTP client on PHP's built-in http:// and https:// stream wrappers, so the HTTP transport needs

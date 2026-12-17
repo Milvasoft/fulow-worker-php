@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Tests;
+namespace Milvasoft\Fulow\Worker\Tests;
 
-use Milvasoft\Milvaion\Worker\JobStatus;
-use Milvasoft\Milvaion\Worker\Kafka\Topics;
-use Milvasoft\Milvaion\Worker\KafkaOptions;
+use Milvasoft\Fulow\Worker\JobStatus;
+use Milvasoft\Fulow\Worker\Kafka\Topics;
+use Milvasoft\Fulow\Worker\KafkaOptions;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Integration tests against a real Kafka, with the worker in its own process
- * (tests/fixtures/kafka-worker.php). They run only when MILVAION_KAFKA_BROKERS is set and
+ * (tests/fixtures/kafka-worker.php). They run only when FULOW_KAFKA_BROKERS is set and
  * ext-rdkafka is loaded, e.g.
  *
- *   docker run -d --name milvaion-kafka -p 29092:9092 \
+ *   docker run -d --name fulow-kafka -p 29092:9092 \
  *     -e KAFKA_NODE_ID=1 -e KAFKA_PROCESS_ROLES=broker,controller \
  *     -e KAFKA_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093 \
  *     -e KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://localhost:29092 \
@@ -23,10 +23,10 @@ use PHPUnit\Framework\TestCase;
  *     -e KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9093 \
  *     -e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 -e KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS=0 \
  *     apache/kafka:3.9.0
- *   MILVAION_KAFKA_BROKERS=localhost:29092 vendor/bin/phpunit --filter Kafka
+ *   FULOW_KAFKA_BROKERS=localhost:29092 vendor/bin/phpunit --filter Kafka
  *
  * Every test uses its own topic prefix, so the tests do not see each other's records. TLS and SASL
- * settings for a secured broker come from the MILVAION_KAFKA_* variables of KafkaOptions::fromEnv().
+ * settings for a secured broker come from the FULOW_KAFKA_* variables of KafkaOptions::fromEnv().
  */
 final class KafkaIntegrationTest extends TestCase
 {
@@ -47,10 +47,10 @@ final class KafkaIntegrationTest extends TestCase
 
     protected function setUp(): void
     {
-        $brokers = trim((string) getenv('MILVAION_KAFKA_BROKERS'));
+        $brokers = trim((string) getenv('FULOW_KAFKA_BROKERS'));
 
         if ($brokers === '') {
-            $this->markTestSkipped('Set MILVAION_KAFKA_BROKERS (e.g. localhost:29092) to run the Kafka integration tests.');
+            $this->markTestSkipped('Set FULOW_KAFKA_BROKERS (e.g. localhost:29092) to run the Kafka integration tests.');
         }
 
         if (!extension_loaded('rdkafka')) {
@@ -242,7 +242,7 @@ final class KafkaIntegrationTest extends TestCase
     private function startWorker(array $env = []): void
     {
         $env = array_merge(getenv(), [
-            'MILVAION_KAFKA_BROKERS' => $this->brokers,
+            'FULOW_KAFKA_BROKERS' => $this->brokers,
             'TEST_PREFIX' => $this->prefix,
             'TEST_INSTANCE_ID' => $this->instanceId,
             'TEST_ATTEMPTS_FILE' => $this->attempts,
@@ -301,7 +301,7 @@ final class KafkaIntegrationTest extends TestCase
         $conf->set('log_level', '3');
 
         $consumer = new \RdKafka\KafkaConsumer($conf);
-        $consumer->subscribe(['^' . preg_quote($this->prefix, '/') . 'milvaion\..*']);
+        $consumer->subscribe(['^' . preg_quote($this->prefix, '/') . 'fulow\..*']);
 
         return $consumer;
     }
@@ -378,12 +378,12 @@ final class KafkaIntegrationTest extends TestCase
         }
     }
 
-    /** Client settings of the test's own clients, with the TLS and SASL settings of MILVAION_KAFKA_*. */
+    /** Client settings of the test's own clients, with the TLS and SASL settings of FULOW_KAFKA_*. */
     private function conf(): \RdKafka\Conf
     {
         $conf = new \RdKafka\Conf();
 
-        foreach (KafkaOptions::fromEnv(null, brokers: $this->brokers)->clientConfig('milvaion-php-it') as $key => $value) {
+        foreach (KafkaOptions::fromEnv(null, brokers: $this->brokers)->clientConfig('fulow-php-it') as $key => $value) {
             $conf->set($key, $value);
         }
 

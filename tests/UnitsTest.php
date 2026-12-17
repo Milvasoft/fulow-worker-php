@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Tests;
+namespace Milvasoft\Fulow\Worker\Tests;
 
-use Milvasoft\Milvaion\Worker\Errors;
-use Milvasoft\Milvaion\Worker\JobOptions;
-use Milvasoft\Milvaion\Worker\LogBuffer;
-use Milvasoft\Milvaion\Worker\Processor;
-use Milvasoft\Milvaion\Worker\Worker;
-use Milvasoft\Milvaion\Worker\WorkerOptions;
+use Milvasoft\Fulow\Worker\Errors;
+use Milvasoft\Fulow\Worker\JobOptions;
+use Milvasoft\Fulow\Worker\LogBuffer;
+use Milvasoft\Fulow\Worker\Processor;
+use Milvasoft\Fulow\Worker\Worker;
+use Milvasoft\Fulow\Worker\WorkerOptions;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
@@ -103,7 +103,7 @@ final class UnitsTest extends TestCase
     public function testAppliesDefaults(): void
     {
         $options = new WorkerOptions('report-worker');
-        $this->assertSame('Milvaion:JobScheduler:cancellation_channel', $options->cancellationChannel());
+        $this->assertSame('Fulow:JobScheduler:cancellation_channel', $options->cancellationChannel());
         $this->assertSame(3600.0, $options->executionTimeout);
 
         $job = (new JobOptions())->resolve('SendEmailJob', fn () => null, $options);
@@ -116,17 +116,17 @@ final class UnitsTest extends TestCase
     public function testReadsEnvironment(): void
     {
         $options = WorkerOptions::fromEnv([
-            'MILVAION_WORKER_ID' => 'env-worker',
-            'MILVAION_RABBITMQ_QUEUE_TYPE' => 'Quorum',
-            'MILVAION_REDIS_URL' => 'redis://redis:6379',
-            'MILVAION_REDIS_KEY_PREFIX' => 'X:',
+            'FULOW_WORKER_ID' => 'env-worker',
+            'FULOW_RABBITMQ_QUEUE_TYPE' => 'Quorum',
+            'FULOW_REDIS_URL' => 'redis://redis:6379',
+            'FULOW_REDIS_KEY_PREFIX' => 'X:',
         ]);
 
         $this->assertSame('env-worker', $options->workerId);
         $this->assertTrue($options->quorum());
         $this->assertSame('X:cancellation_channel', $options->cancellationChannel());
-        $this->assertNull(WorkerOptions::fromEnv(['MILVAION_WORKER_ID' => 'w', 'MILVAION_REDIS_URL' => 'false'])->redisUrl);
-        $this->assertSame('override', WorkerOptions::fromEnv(['MILVAION_WORKER_ID' => 'w'], workerId: 'override')->workerId);
+        $this->assertNull(WorkerOptions::fromEnv(['FULOW_WORKER_ID' => 'w', 'FULOW_REDIS_URL' => 'false'])->redisUrl);
+        $this->assertSame('override', WorkerOptions::fromEnv(['FULOW_WORKER_ID' => 'w'], workerId: 'override')->workerId);
     }
 
     public function testRejectsDuplicateJobNames(): void

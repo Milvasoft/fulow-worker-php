@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
 /**
- * Wire-level names shared with the Milvaion API.
+ * Wire-level names shared with the Fulow API.
  * See docs/githubdocs/WORKER-PROTOCOL.md in the repository for the full protocol.
  */
 final class Protocol

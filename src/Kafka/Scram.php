@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Kafka;
+namespace Milvasoft\Fulow\Worker\Kafka;
 
 /**
  * Client side of a SASL SCRAM exchange (RFC 5802, RFC 7677), used by Admin to authenticate.

@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Tests;
+namespace Milvasoft\Fulow\Worker\Tests;
 
-use Milvasoft\Milvaion\Worker\Http\GatewayClient;
-use Milvasoft\Milvaion\Worker\Http\GatewayException;
-use Milvasoft\Milvaion\Worker\Http\HttpClient;
-use Milvasoft\Milvaion\Worker\Http\HttpResponse;
-use Milvasoft\Milvaion\Worker\Http\StreamHttpClient;
-use Milvasoft\Milvaion\Worker\HttpOptions;
-use Milvasoft\Milvaion\Worker\JobContext;
-use Milvasoft\Milvaion\Worker\JobOptions;
-use Milvasoft\Milvaion\Worker\PermanentJobException;
-use Milvasoft\Milvaion\Worker\Protocol;
-use Milvasoft\Milvaion\Worker\Worker;
-use Milvasoft\Milvaion\Worker\WorkerOptions;
+use Milvasoft\Fulow\Worker\Http\GatewayClient;
+use Milvasoft\Fulow\Worker\Http\GatewayException;
+use Milvasoft\Fulow\Worker\Http\HttpClient;
+use Milvasoft\Fulow\Worker\Http\HttpResponse;
+use Milvasoft\Fulow\Worker\Http\StreamHttpClient;
+use Milvasoft\Fulow\Worker\HttpOptions;
+use Milvasoft\Fulow\Worker\JobContext;
+use Milvasoft\Fulow\Worker\JobOptions;
+use Milvasoft\Fulow\Worker\PermanentJobException;
+use Milvasoft\Fulow\Worker\Protocol;
+use Milvasoft\Fulow\Worker\Worker;
+use Milvasoft\Fulow\Worker\WorkerOptions;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\AbstractLogger;
 use Psr\Log\NullLogger;
@@ -157,7 +157,7 @@ final class HttpTransportTest extends TestCase
     private const JOB_ID = '0193a6c2-0000-7c41-9a3b-2f6e8d4c1b99';
     private const LEASE_ID = '6f1c2a9e-1b7d-4c3e-9a55-0d6e1f2a3b4c';
     private const API_KEY = 'mvk_test-secret-key-0123456789';
-    private const BASE_URL = 'https://milvaion.test/base';
+    private const BASE_URL = 'https://fulow.test/base';
 
     private MemoryLogger $logger;
 
@@ -678,27 +678,27 @@ final class HttpTransportTest extends TestCase
     public function testOptionsFromEnvironment(): void
     {
         $o = WorkerOptions::fromEnv([
-            'MILVAION_WORKER_ID' => 'w',
-            'MILVAION_TRANSPORT' => 'http',
-            'MILVAION_BASE_URL' => 'https://api.example.com/milvaion/',
-            'MILVAION_API_KEY' => 'k1',
+            'FULOW_WORKER_ID' => 'w',
+            'FULOW_TRANSPORT' => 'http',
+            'FULOW_BASE_URL' => 'https://api.example.com/fulow/',
+            'FULOW_API_KEY' => 'k1',
         ]);
 
         $this->assertTrue($o->usesHttp());
         $this->assertFalse($o->usesKafka());
-        $this->assertSame('https://api.example.com/milvaion', $o->http->baseUrl);
+        $this->assertSame('https://api.example.com/fulow', $o->http->baseUrl);
         $this->assertSame('k1', $o->http->apiKey);
         $this->assertSame(30.0, $o->http->requestTimeout);
         $this->assertSame(20, $o->http->leaseWait);
 
-        // The MILVAION_HTTP_* names win over the short ones.
+        // The FULOW_HTTP_* names win over the short ones.
         $h = HttpOptions::fromEnv([
-            'MILVAION_BASE_URL' => 'https://short.example.com',
-            'MILVAION_HTTP_BASE_URL' => 'http://long.example.com:8080',
-            'MILVAION_API_KEY' => 'short',
-            'MILVAION_HTTP_API_KEY' => 'long',
-            'MILVAION_HTTP_REQUEST_TIMEOUT_SECONDS' => '5',
-            'MILVAION_HTTP_LEASE_WAIT_SECONDS' => '10',
+            'FULOW_BASE_URL' => 'https://short.example.com',
+            'FULOW_HTTP_BASE_URL' => 'http://long.example.com:8080',
+            'FULOW_API_KEY' => 'short',
+            'FULOW_HTTP_API_KEY' => 'long',
+            'FULOW_HTTP_REQUEST_TIMEOUT_SECONDS' => '5',
+            'FULOW_HTTP_LEASE_WAIT_SECONDS' => '10',
         ]);
 
         $this->assertSame('http://long.example.com:8080', $h->baseUrl);
@@ -707,13 +707,13 @@ final class HttpTransportTest extends TestCase
         $this->assertSame(10, $h->leaseWait);
 
         // Named arguments win over the environment.
-        $this->assertSame(3, HttpOptions::fromEnv(['MILVAION_HTTP_LEASE_WAIT_SECONDS' => '10'], leaseWait: 3)->leaseWait);
+        $this->assertSame(3, HttpOptions::fromEnv(['FULOW_HTTP_LEASE_WAIT_SECONDS' => '10'], leaseWait: 3)->leaseWait);
 
         // The HTTP variables are not read (nor validated) on other transports.
-        $this->assertFalse(WorkerOptions::fromEnv(['MILVAION_WORKER_ID' => 'w', 'MILVAION_BASE_URL' => 'not a url'])->usesHttp());
+        $this->assertFalse(WorkerOptions::fromEnv(['FULOW_WORKER_ID' => 'w', 'FULOW_BASE_URL' => 'not a url'])->usesHttp());
 
-        $this->expectExceptionMessage('MILVAION_HTTP_LEASE_WAIT_SECONDS must be a number');
-        HttpOptions::fromEnv(['MILVAION_HTTP_LEASE_WAIT_SECONDS' => 'soon']);
+        $this->expectExceptionMessage('FULOW_HTTP_LEASE_WAIT_SECONDS must be a number');
+        HttpOptions::fromEnv(['FULOW_HTTP_LEASE_WAIT_SECONDS' => 'soon']);
     }
 
     public function testOptionLimitsAndValidation(): void
@@ -728,9 +728,9 @@ final class HttpTransportTest extends TestCase
 
         $invalid = [
             'missing url' => [null, self::API_KEY, 'baseUrl'],
-            'other scheme' => ['ftp://milvaion.test', self::API_KEY, 'baseUrl'],
+            'other scheme' => ['ftp://fulow.test', self::API_KEY, 'baseUrl'],
             'no host' => ['https://', self::API_KEY, 'baseUrl'],
-            'query' => ['https://milvaion.test/?a=1', self::API_KEY, 'query'],
+            'query' => ['https://fulow.test/?a=1', self::API_KEY, 'query'],
             'missing key' => [self::BASE_URL, null, 'apiKey is required'],
             'line break in key' => [self::BASE_URL, "a\r\nX-Other: b", 'line breaks'],
         ];
@@ -831,7 +831,7 @@ final class HttpTransportTest extends TestCase
         $name = (string) stream_socket_get_name($socket, false);
         fclose($socket);
         $port = (int) substr($name, (int) strrpos($name, ':') + 1);
-        $log = sys_get_temp_dir() . '/milvaion-php-gateway-' . getmypid() . '.log';
+        $log = sys_get_temp_dir() . '/fulow-php-gateway-' . getmypid() . '.log';
 
         $process = proc_open(
             [PHP_BINARY, '-S', "127.0.0.1:{$port}", __DIR__ . '/fixtures/gateway-router.php'],

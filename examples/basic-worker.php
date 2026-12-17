@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Sample Milvaion worker.
+ * Sample Fulow worker.
  *
- *     MILVAION_WORKER_ID=php-sample-worker \
- *     MILVAION_RABBITMQ_URL=amqp://guest:guest@localhost:5672 \
- *     MILVAION_REDIS_URL=redis://localhost:6379 \
+ *     FULOW_WORKER_ID=php-sample-worker \
+ *     FULOW_RABBITMQ_URL=amqp://guest:guest@localhost:5672 \
+ *     FULOW_REDIS_URL=redis://localhost:6379 \
  *     php examples/basic-worker.php
  */
 
@@ -13,14 +13,14 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use Milvasoft\Milvaion\Worker\JobContext;
-use Milvasoft\Milvaion\Worker\JobOptions;
-use Milvasoft\Milvaion\Worker\PermanentJobException;
-use Milvasoft\Milvaion\Worker\Worker;
-use Milvasoft\Milvaion\Worker\WorkerOptions;
+use Milvasoft\Fulow\Worker\JobContext;
+use Milvasoft\Fulow\Worker\JobOptions;
+use Milvasoft\Fulow\Worker\PermanentJobException;
+use Milvasoft\Fulow\Worker\Worker;
+use Milvasoft\Fulow\Worker\WorkerOptions;
 
 $worker = new Worker(WorkerOptions::fromEnv(
-    workerId: getenv('MILVAION_WORKER_ID') ?: 'php-sample-worker',
+    workerId: getenv('FULOW_WORKER_ID') ?: 'php-sample-worker',
     heartbeatInterval: 5,
 ));
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
 /** An exception raised in a job process and carried back to the worker. @internal */
 interface RemoteFailure

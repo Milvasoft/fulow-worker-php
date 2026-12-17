@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
 /** Abort handles of the jobs running in this process, keyed by occurrence id. @internal */
 final class CancellationRegistry

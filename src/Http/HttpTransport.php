@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Http;
+namespace Milvasoft\Fulow\Worker\Http;
 
-use Milvasoft\Milvaion\Worker\AbortReason;
-use Milvasoft\Milvaion\Worker\CancellationRegistry;
-use Milvasoft\Milvaion\Worker\Delivery;
-use Milvasoft\Milvaion\Worker\JobStatus;
-use Milvasoft\Milvaion\Worker\Processor;
-use Milvasoft\Milvaion\Worker\Protocol;
-use Milvasoft\Milvaion\Worker\Publisher;
-use Milvasoft\Milvaion\Worker\RetryRequest;
-use Milvasoft\Milvaion\Worker\WorkerOptions;
+use Milvasoft\Fulow\Worker\AbortReason;
+use Milvasoft\Fulow\Worker\CancellationRegistry;
+use Milvasoft\Fulow\Worker\Delivery;
+use Milvasoft\Fulow\Worker\JobStatus;
+use Milvasoft\Fulow\Worker\Processor;
+use Milvasoft\Fulow\Worker\Protocol;
+use Milvasoft\Fulow\Worker\Publisher;
+use Milvasoft\Fulow\Worker\RetryRequest;
+use Milvasoft\Fulow\Worker\WorkerOptions;
 use Psr\Log\LoggerInterface;
 
 /**

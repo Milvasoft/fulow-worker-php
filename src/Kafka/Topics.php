@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Kafka;
+namespace Milvasoft\Fulow\Worker\Kafka;
 
 /**
  * Topic and consumer group names of one worker (docs/githubdocs/KAFKA-TRANSPORT.md).
@@ -24,14 +24,14 @@ final class Topics
     {
         $worker = self::workerSegment($workerId);
 
-        $this->jobs = "{$prefix}milvaion.jobs.{$worker}";
-        $this->retry = "{$prefix}milvaion.jobs.{$worker}.retry";
-        $this->status = "{$prefix}milvaion.status";
-        $this->logs = "{$prefix}milvaion.logs";
-        $this->heartbeats = "{$prefix}milvaion.heartbeats";
-        $this->registrations = "{$prefix}milvaion.registrations";
-        $this->dlq = "{$prefix}milvaion.dlq";
-        $this->group = "{$prefix}milvaion.worker.{$worker}";
+        $this->jobs = "{$prefix}fulow.jobs.{$worker}";
+        $this->retry = "{$prefix}fulow.jobs.{$worker}.retry";
+        $this->status = "{$prefix}fulow.status";
+        $this->logs = "{$prefix}fulow.logs";
+        $this->heartbeats = "{$prefix}fulow.heartbeats";
+        $this->registrations = "{$prefix}fulow.registrations";
+        $this->dlq = "{$prefix}fulow.dlq";
+        $this->group = "{$prefix}fulow.worker.{$worker}";
     }
 
     /** The topics a worker creates at startup: its own two and the shared ones it writes to. @return list<string> */

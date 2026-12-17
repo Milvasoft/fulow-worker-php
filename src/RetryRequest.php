@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
 /** The next attempt of a failed job, handed to a broker that schedules retries itself. @internal */
 final class RetryRequest

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
 /**
  * Settings of the HTTP transport (WorkerOptions transport "http"): the API's worker gateway in
@@ -27,7 +27,7 @@ final class HttpOptions
 
     /**
      * @param string|null $baseUrl Address of the API, with its base path if it has one, e.g.
-     *        "https://milvaion.example.com". Required when the transport is "http".
+     *        "https://fulow.example.com". Required when the transport is "http".
      * @param string|null $apiKey API key with the WorkerGateway.Connect permission, sent in the
      *        X-ApiKey header. Required when the transport is "http".
      * @param float $requestTimeout Timeout of one request in seconds, on top of the time a long poll waits. At least 1.
@@ -56,7 +56,7 @@ final class HttpOptions
         $scheme = strtolower((string) ($parts['scheme'] ?? ''));
 
         if ($parts === false || !in_array($scheme, ['http', 'https'], true) || ($parts['host'] ?? '') === '') {
-            throw new \InvalidArgumentException('http baseUrl must be the http(s) address of the Milvaion API');
+            throw new \InvalidArgumentException('http baseUrl must be the http(s) address of the Fulow API');
         }
 
         if (isset($parts['query']) || isset($parts['fragment'])) {
@@ -85,9 +85,9 @@ final class HttpOptions
     }
 
     /**
-     * Reads MILVAION_HTTP_BASE_URL (or MILVAION_BASE_URL), MILVAION_HTTP_API_KEY (or
-     * MILVAION_API_KEY), MILVAION_HTTP_REQUEST_TIMEOUT_SECONDS, MILVAION_HTTP_LEASE_WAIT_SECONDS
-     * and MILVAION_HTTP_CANCELLATION_POLL_SECONDS. Named arguments win over the environment.
+     * Reads FULOW_HTTP_BASE_URL (or FULOW_BASE_URL), FULOW_HTTP_API_KEY (or
+     * FULOW_API_KEY), FULOW_HTTP_REQUEST_TIMEOUT_SECONDS, FULOW_HTTP_LEASE_WAIT_SECONDS
+     * and FULOW_HTTP_CANCELLATION_POLL_SECONDS. Named arguments win over the environment.
      *
      * @param array<string, string>|null $env Defaults to getenv().
      */
@@ -97,8 +97,8 @@ final class HttpOptions
         $get = static fn (string $key): string => trim((string) ($env[$key] ?? ''));
         $args = [];
 
-        $baseUrl = $get('MILVAION_HTTP_BASE_URL') ?: $get('MILVAION_BASE_URL');
-        $apiKey = $get('MILVAION_HTTP_API_KEY') ?: $get('MILVAION_API_KEY');
+        $baseUrl = $get('FULOW_HTTP_BASE_URL') ?: $get('FULOW_BASE_URL');
+        $apiKey = $get('FULOW_HTTP_API_KEY') ?: $get('FULOW_API_KEY');
 
         if ($baseUrl !== '') {
             $args['baseUrl'] = $baseUrl;
@@ -109,9 +109,9 @@ final class HttpOptions
         }
 
         $numbers = [
-            'MILVAION_HTTP_REQUEST_TIMEOUT_SECONDS' => 'requestTimeout',
-            'MILVAION_HTTP_LEASE_WAIT_SECONDS' => 'leaseWait',
-            'MILVAION_HTTP_CANCELLATION_POLL_SECONDS' => 'cancellationPollInterval',
+            'FULOW_HTTP_REQUEST_TIMEOUT_SECONDS' => 'requestTimeout',
+            'FULOW_HTTP_LEASE_WAIT_SECONDS' => 'leaseWait',
+            'FULOW_HTTP_CANCELLATION_POLL_SECONDS' => 'cancellationPollInterval',
         ];
 
         foreach ($numbers as $key => $name) {

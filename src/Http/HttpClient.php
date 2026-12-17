@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Http;
+namespace Milvasoft\Fulow\Worker\Http;
 
 /**
  * Sends one HTTP request. The worker uses StreamHttpClient; tests use an in-memory fake.

@@ -1,19 +1,19 @@
 <?php
 
 // A worker on Kafka for KafkaIntegrationTest, run as its own process. Configured by environment:
-// MILVAION_KAFKA_BROKERS, TEST_PREFIX, TEST_INSTANCE_ID, TEST_MODE (complete, fail, sleep),
+// FULOW_KAFKA_BROKERS, TEST_PREFIX, TEST_INSTANCE_ID, TEST_MODE (complete, fail, sleep),
 // TEST_MAX_RETRIES, TEST_BASE_DELAY, TEST_SHUTDOWN_TIMEOUT, TEST_ATTEMPTS_FILE.
 
 declare(strict_types=1);
 
 require __DIR__ . '/../../vendor/autoload.php';
 
-use Milvasoft\Milvaion\Worker\JobContext;
-use Milvasoft\Milvaion\Worker\JobOptions;
-use Milvasoft\Milvaion\Worker\KafkaOptions;
-use Milvasoft\Milvaion\Worker\StderrLogger;
-use Milvasoft\Milvaion\Worker\Worker;
-use Milvasoft\Milvaion\Worker\WorkerOptions;
+use Milvasoft\Fulow\Worker\JobContext;
+use Milvasoft\Fulow\Worker\JobOptions;
+use Milvasoft\Fulow\Worker\KafkaOptions;
+use Milvasoft\Fulow\Worker\StderrLogger;
+use Milvasoft\Fulow\Worker\Worker;
+use Milvasoft\Fulow\Worker\WorkerOptions;
 
 $env = static fn (string $key, string $default = ''): string => (string) (getenv($key) ?: $default);
 
@@ -27,10 +27,10 @@ $worker = new Worker(new WorkerOptions(
     instanceId: $env('TEST_INSTANCE_ID'),
     logger: new StderrLogger(),
     transport: 'kafka',
-    // TLS and SASL settings, if any, come from the MILVAION_KAFKA_* variables.
+    // TLS and SASL settings, if any, come from the FULOW_KAFKA_* variables.
     kafka: KafkaOptions::fromEnv(
         null,
-        brokers: $env('MILVAION_KAFKA_BROKERS'),
+        brokers: $env('FULOW_KAFKA_BROKERS'),
         topicPrefix: $env('TEST_PREFIX'),
         numPartitions: 2,
         replicationFactor: 1,

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
 /** A RetryAfterException raised in a job process. @internal */
 final class RemoteRetryAfterException extends RetryAfterException implements RemoteFailure

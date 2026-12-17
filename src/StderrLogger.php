@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
 use Psr\Log\AbstractLogger;
 use Psr\Log\LogLevel;
 
-/** Default logger: writes to STDERR at MILVAION_LOG_LEVEL (default "info") and above. */
+/** Default logger: writes to STDERR at FULOW_LOG_LEVEL (default "info") and above. */
 final class StderrLogger extends AbstractLogger
 {
     private const ORDER = [LogLevel::DEBUG => 0, LogLevel::INFO => 1, LogLevel::NOTICE => 2, LogLevel::WARNING => 3,
@@ -17,7 +17,7 @@ final class StderrLogger extends AbstractLogger
 
     public function __construct(?string $level = null)
     {
-        $level ??= getenv('MILVAION_LOG_LEVEL') ?: LogLevel::INFO;
+        $level ??= getenv('FULOW_LOG_LEVEL') ?: LogLevel::INFO;
         $this->minimum = self::ORDER[strtolower($level)] ?? 1;
     }
 
@@ -27,6 +27,6 @@ final class StderrLogger extends AbstractLogger
             return;
         }
 
-        fwrite(STDERR, sprintf("%s %s milvaion: %s\n", date('Y-m-d H:i:s'), strtoupper((string) $level), $message));
+        fwrite(STDERR, sprintf("%s %s fulow: %s\n", date('Y-m-d H:i:s'), strtoupper((string) $level), $message));
     }
 }

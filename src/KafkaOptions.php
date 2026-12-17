@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
 /**
  * Settings of the Kafka transport (WorkerOptions transport "kafka"). The defaults connect to
@@ -148,12 +148,12 @@ final class KafkaOptions
     }
 
     /**
-     * Reads MILVAION_KAFKA_BOOTSTRAP_SERVERS (or KAFKA_BOOTSTRAP_SERVERS), MILVAION_KAFKA_TLS,
-     * MILVAION_KAFKA_TLS_CA_FILE, MILVAION_KAFKA_TLS_CERT_FILE, MILVAION_KAFKA_TLS_KEY_FILE,
-     * MILVAION_KAFKA_SASL_MECHANISM, MILVAION_KAFKA_SASL_USERNAME, MILVAION_KAFKA_SASL_PASSWORD,
-     * MILVAION_KAFKA_TOPIC_PREFIX, MILVAION_KAFKA_AUTO_CREATE_TOPICS, MILVAION_KAFKA_PARTITIONS
-     * (or MILVAION_KAFKA_NUM_PARTITIONS), MILVAION_KAFKA_REPLICATION_FACTOR and
-     * MILVAION_KAFKA_MAX_IN_FLIGHT_PER_PARTITION. Named arguments win over the environment.
+     * Reads FULOW_KAFKA_BOOTSTRAP_SERVERS (or KAFKA_BOOTSTRAP_SERVERS), FULOW_KAFKA_TLS,
+     * FULOW_KAFKA_TLS_CA_FILE, FULOW_KAFKA_TLS_CERT_FILE, FULOW_KAFKA_TLS_KEY_FILE,
+     * FULOW_KAFKA_SASL_MECHANISM, FULOW_KAFKA_SASL_USERNAME, FULOW_KAFKA_SASL_PASSWORD,
+     * FULOW_KAFKA_TOPIC_PREFIX, FULOW_KAFKA_AUTO_CREATE_TOPICS, FULOW_KAFKA_PARTITIONS
+     * (or FULOW_KAFKA_NUM_PARTITIONS), FULOW_KAFKA_REPLICATION_FACTOR and
+     * FULOW_KAFKA_MAX_IN_FLIGHT_PER_PARTITION. Named arguments win over the environment.
      *
      * @param array<string, string>|null $env Defaults to getenv().
      */
@@ -163,28 +163,28 @@ final class KafkaOptions
         $get = static fn (string $key): string => trim((string) ($env[$key] ?? ''));
         $args = [];
 
-        $brokers = $get('MILVAION_KAFKA_BOOTSTRAP_SERVERS') ?: $get('KAFKA_BOOTSTRAP_SERVERS');
+        $brokers = $get('FULOW_KAFKA_BOOTSTRAP_SERVERS') ?: $get('KAFKA_BOOTSTRAP_SERVERS');
 
         if ($brokers !== '') {
             $args['brokers'] = $brokers;
         }
 
-        if (strcasecmp($get('MILVAION_KAFKA_TLS'), 'true') === 0) {
+        if (strcasecmp($get('FULOW_KAFKA_TLS'), 'true') === 0) {
             $args['tls'] = true;
         }
 
-        if (strcasecmp($get('MILVAION_KAFKA_AUTO_CREATE_TOPICS'), 'false') === 0) {
+        if (strcasecmp($get('FULOW_KAFKA_AUTO_CREATE_TOPICS'), 'false') === 0) {
             $args['autoCreateTopics'] = false;
         }
 
         $strings = [
-            'MILVAION_KAFKA_TLS_CA_FILE' => 'tlsCaFile',
-            'MILVAION_KAFKA_TLS_CERT_FILE' => 'tlsCertFile',
-            'MILVAION_KAFKA_TLS_KEY_FILE' => 'tlsKeyFile',
-            'MILVAION_KAFKA_SASL_MECHANISM' => 'saslMechanism',
-            'MILVAION_KAFKA_SASL_USERNAME' => 'saslUsername',
-            'MILVAION_KAFKA_SASL_PASSWORD' => 'saslPassword',
-            'MILVAION_KAFKA_TOPIC_PREFIX' => 'topicPrefix',
+            'FULOW_KAFKA_TLS_CA_FILE' => 'tlsCaFile',
+            'FULOW_KAFKA_TLS_CERT_FILE' => 'tlsCertFile',
+            'FULOW_KAFKA_TLS_KEY_FILE' => 'tlsKeyFile',
+            'FULOW_KAFKA_SASL_MECHANISM' => 'saslMechanism',
+            'FULOW_KAFKA_SASL_USERNAME' => 'saslUsername',
+            'FULOW_KAFKA_SASL_PASSWORD' => 'saslPassword',
+            'FULOW_KAFKA_TOPIC_PREFIX' => 'topicPrefix',
         ];
 
         foreach ($strings as $key => $name) {
@@ -194,10 +194,10 @@ final class KafkaOptions
         }
 
         $ints = [
-            'MILVAION_KAFKA_NUM_PARTITIONS' => 'numPartitions',
-            'MILVAION_KAFKA_PARTITIONS' => 'numPartitions',
-            'MILVAION_KAFKA_REPLICATION_FACTOR' => 'replicationFactor',
-            'MILVAION_KAFKA_MAX_IN_FLIGHT_PER_PARTITION' => 'maxInFlightPerPartition',
+            'FULOW_KAFKA_NUM_PARTITIONS' => 'numPartitions',
+            'FULOW_KAFKA_PARTITIONS' => 'numPartitions',
+            'FULOW_KAFKA_REPLICATION_FACTOR' => 'replicationFactor',
+            'FULOW_KAFKA_MAX_IN_FLIGHT_PER_PARTITION' => 'maxInFlightPerPartition',
         ];
 
         foreach ($ints as $key => $name) {

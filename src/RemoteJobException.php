@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
 /** An exception raised in a job process. @internal */
 final class RemoteJobException extends \RuntimeException implements RemoteFailure

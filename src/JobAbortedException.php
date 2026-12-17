@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
 /** Thrown into a running job, or by JobContext::throwIfAborted(), once the job has been aborted. */
 class JobAbortedException extends \RuntimeException

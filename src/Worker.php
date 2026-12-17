@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker;
+namespace Milvasoft\Fulow\Worker;
 
-use Milvasoft\Milvaion\Worker\Http\GatewayClient;
-use Milvasoft\Milvaion\Worker\Http\HttpClient;
-use Milvasoft\Milvaion\Worker\Http\HttpTransport;
-use Milvasoft\Milvaion\Worker\Http\StreamHttpClient;
-use Milvasoft\Milvaion\Worker\Kafka\KafkaPublisher;
-use Milvasoft\Milvaion\Worker\Kafka\KafkaTransport;
-use Milvasoft\Milvaion\Worker\Kafka\Topics;
+use Milvasoft\Fulow\Worker\Http\GatewayClient;
+use Milvasoft\Fulow\Worker\Http\HttpClient;
+use Milvasoft\Fulow\Worker\Http\HttpTransport;
+use Milvasoft\Fulow\Worker\Http\StreamHttpClient;
+use Milvasoft\Fulow\Worker\Kafka\KafkaPublisher;
+use Milvasoft\Fulow\Worker\Kafka\KafkaTransport;
+use Milvasoft\Fulow\Worker\Kafka\Topics;
 use PhpAmqpLib\Channel\AMQPChannel;
 use PhpAmqpLib\Connection\AMQPStreamConnection;
 use PhpAmqpLib\Exception\AMQPTimeoutException;
@@ -19,7 +19,7 @@ use PhpAmqpLib\Wire\AMQPTable;
 use Psr\Log\LoggerInterface;
 
 /**
- * A Milvaion worker. Register jobs with job(), then call run(), which blocks until SIGTERM or
+ * A Fulow worker. Register jobs with job(), then call run(), which blocks until SIGTERM or
  * SIGINT (or stop()) and then shuts down gracefully.
  *
  * A worker process runs one job at a time. Run more processes to run more jobs in parallel.
@@ -38,7 +38,7 @@ use Psr\Log\LoggerInterface;
 final class Worker
 {
     /** Version of this SDK, reported to the dashboard. */
-    public const SDK_VERSION = '1.3.1';
+    public const SDK_VERSION = '1.4.0';
 
     private readonly LoggerInterface $logger;
     /** @var array<string, ResolvedJob> */

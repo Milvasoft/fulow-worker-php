@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Milvasoft\Milvaion\Worker\Kafka;
+namespace Milvasoft\Fulow\Worker\Kafka;
 
-use Milvasoft\Milvaion\Worker\Delivery;
-use Milvasoft\Milvaion\Worker\JobStatus;
-use Milvasoft\Milvaion\Worker\Processor;
-use Milvasoft\Milvaion\Worker\RetryRequest;
-use Milvasoft\Milvaion\Worker\WorkerOptions;
+use Milvasoft\Fulow\Worker\Delivery;
+use Milvasoft\Fulow\Worker\JobStatus;
+use Milvasoft\Fulow\Worker\Processor;
+use Milvasoft\Fulow\Worker\RetryRequest;
+use Milvasoft\Fulow\Worker\WorkerOptions;
 use Psr\Log\LoggerInterface;
 
 /**
